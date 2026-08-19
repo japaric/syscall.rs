@@ -41,67 +41,98 @@ pub use platform::*;
 
 pub mod macros;
 
-#[cfg(all(any(target_os = "linux", target_os = "android"),
-          target_arch = "aarch64"))]
-#[path="platform/linux-aarch64/mod.rs"]
+#[cfg(miri)]
+#[path = "platform/miri/mod.rs"]
 pub mod platform;
 
-#[cfg(all(any(target_os = "linux", target_os = "android"),
-          target_arch = "arm"))]
-#[path="platform/linux-armeabi/mod.rs"]
+#[cfg(all(
+    any(target_os = "linux", target_os = "android"),
+    target_arch = "aarch64",
+    not(miri)
+))]
+#[path = "platform/linux-aarch64/mod.rs"]
 pub mod platform;
 
-#[cfg(all(any(target_os = "linux", target_os = "android"),
-          target_arch = "mips"))]
-#[path="platform/linux-mips/mod.rs"]
+#[cfg(all(
+    any(target_os = "linux", target_os = "android"),
+    target_arch = "arm",
+    not(miri)
+))]
+#[path = "platform/linux-armeabi/mod.rs"]
 pub mod platform;
 
-#[cfg(all(any(target_os = "linux", target_os = "android"),
-          target_arch = "mips64"))]
-#[path="platform/linux-mips64/mod.rs"]
+#[cfg(all(
+    any(target_os = "linux", target_os = "android"),
+    target_arch = "mips",
+    not(miri)
+))]
+#[path = "platform/linux-mips/mod.rs"]
 pub mod platform;
 
-#[cfg(all(any(target_os = "linux", target_os = "android"),
-          target_arch = "powerpc"))]
-#[path="platform/linux-powerpc/mod.rs"]
+#[cfg(all(
+    any(target_os = "linux", target_os = "android"),
+    target_arch = "mips64",
+    not(miri)
+))]
+#[path = "platform/linux-mips64/mod.rs"]
 pub mod platform;
 
-#[cfg(all(any(target_os = "linux", target_os = "android"),
-          target_arch = "powerpc64"))]
-#[path="platform/linux-powerpc64/mod.rs"]
+#[cfg(all(
+    any(target_os = "linux", target_os = "android"),
+    target_arch = "powerpc",
+    not(miri)
+))]
+#[path = "platform/linux-powerpc/mod.rs"]
 pub mod platform;
 
-#[cfg(all(any(target_os = "linux", target_os = "android"),
-          target_arch = "riscv64"))]
-#[path="platform/linux-riscv64/mod.rs"]
+#[cfg(all(
+    any(target_os = "linux", target_os = "android"),
+    target_arch = "powerpc64",
+    not(miri)
+))]
+#[path = "platform/linux-powerpc64/mod.rs"]
 pub mod platform;
 
-#[cfg(all(any(target_os = "linux", target_os = "android"),
-          target_arch = "sparc64"))]
-#[path="platform/linux-sparc64/mod.rs"]
+#[cfg(all(
+    any(target_os = "linux", target_os = "android"),
+    target_arch = "riscv64",
+    not(miri)
+))]
+#[path = "platform/linux-riscv64/mod.rs"]
 pub mod platform;
 
-#[cfg(all(any(target_os = "linux", target_os = "android"),
-          target_arch = "x86"))]
-#[path="platform/linux-x86/mod.rs"]
+#[cfg(all(
+    any(target_os = "linux", target_os = "android"),
+    target_arch = "sparc64",
+    not(miri)
+))]
+#[path = "platform/linux-sparc64/mod.rs"]
 pub mod platform;
 
-#[cfg(all(any(target_os = "linux", target_os = "android"),
-          target_arch = "x86_64"))]
-#[path="platform/linux-x86_64/mod.rs"]
+#[cfg(all(
+    any(target_os = "linux", target_os = "android"),
+    target_arch = "x86",
+    not(miri)
+))]
+#[path = "platform/linux-x86/mod.rs"]
 pub mod platform;
 
-#[cfg(all(target_os = "freebsd",
-          target_arch = "x86_64"))]
-#[path="platform/freebsd-x86_64/mod.rs"]
+#[cfg(all(
+    any(target_os = "linux", target_os = "android"),
+    target_arch = "x86_64",
+    not(miri)
+))]
+#[path = "platform/linux-x86_64/mod.rs"]
 pub mod platform;
 
-#[cfg(all(target_os = "macos",
-          target_arch = "x86_64"))]
-#[path="platform/macos-x86_64/mod.rs"]
+#[cfg(all(target_os = "freebsd", target_arch = "x86_64", not(miri)))]
+#[path = "platform/freebsd-x86_64/mod.rs"]
 pub mod platform;
 
-#[cfg(all(target_os = "macos",
-          target_arch = "aarch64"))]
-#[path="platform/macos-aarch64/mod.rs"]
+#[cfg(all(target_os = "macos", target_arch = "x86_64", not(miri)))]
+#[path = "platform/macos-x86_64/mod.rs"]
+pub mod platform;
+
+#[cfg(all(target_os = "macos", target_arch = "aarch64", not(miri)))]
+#[path = "platform/macos-aarch64/mod.rs"]
 pub mod platform;
